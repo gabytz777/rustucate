@@ -8,7 +8,18 @@ exactly when given the same key.
 secret.txt  ──obfuscate(key)──▶  secret.txt.rustucate  ──deobfuscate(key)──▶  secret.txt
 ```
 
-## Build
+## Install
+
+```bash
+./install.sh
+```
+
+This builds in release mode and installs the `rustucate` command to
+`~/.cargo/bin` (via `cargo install`). Re-run it any time to update. If that
+directory isn't on your `PATH`, the script tells you the line to add. Run it
+again whenever you change the source to reinstall.
+
+## Build (without installing)
 
 ```bash
 cargo build --release
