@@ -28,26 +28,67 @@ cargo build --release
 
 ## Usage
 
+```text
+rustucate <obfuscate|deobfuscate> <INPUT> [options]
+```
+
+`obfuscate` has the alias `o`, `deobfuscate` has `d`. Run `rustucate --help`
+for the full option list and `rustucate --version` for the version.
+
+### Basics
+
 ```bash
-# Obfuscate (writes secret.txt.rustucate next to the input)
+# Obfuscate a file (writes secret.txt.rustucate next to the input)
 rustucate obfuscate secret.txt -k "my key"
 
-# Restore (strips the .rustucate extension)
+# Restore it (strips the .rustucate extension -> secret.txt)
 rustucate deobfuscate secret.txt.rustucate -k "my key"
 
-# Short aliases, custom output
+# Same thing with the short aliases
+rustucate o secret.txt -k "my key"
+rustucate d secret.txt.rustucate -k "my key"
+```
+
+### Choosing where output goes
+
+```bash
+# -o / --output sets an explicit destination
 rustucate o report.pdf -k pw -o report.hidden
 rustucate d report.hidden -k pw -o report.pdf
 
-# Pipes: '-' means stdin/stdout
-cat notes.txt | rustucate o - -o - -k pw > notes.obf
-
-# Key from a file or the environment instead of the command line
-rustucate o secret.txt -K ~/.rustucate.key
-RUSTUCATE_KEY=pw rustucate o secret.txt
+# rustucate refuses to overwrite an existing file unless you pass --force
+rustucate o report.pdf -k pw -o report.hidden --force
 ```
 
-Run `rustucate --help` for all options.
+### Providing the key
+
+```bash
+# Inline (convenient, but visible in shell history and the process list)
+rustucate o secret.txt -k "my key"
+
+# From a file (a single trailing newline is trimmed)
+rustucate o secret.txt -K ~/.rustucate.key
+
+# From the environment
+RUSTUCATE_KEY="my key" rustucate o secret.txt
+```
+
+### Pipes and composition
+
+`-` as the input or output means standard input / standard output, so
+rustucate drops straight into shell pipelines.
+
+```bash
+# Obfuscate a stream to a file
+cat notes.txt | rustucate o - -o notes.obf -k pw
+
+# Obfuscate a whole directory via tar, then restore it
+tar czf - project/ | rustucate o - -o project.tar.gz.rustucate -k pw
+rustucate d project.tar.gz.rustucate -o - -k pw | tar xzf -
+
+# Pure stdin -> stdout round-trip
+echo "hi" | rustucate o - -o - -k pw | rustucate d - -o - -k pw
+```
 
 ## How it works
 
