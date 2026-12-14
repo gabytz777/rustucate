@@ -3,7 +3,7 @@ name = "rustucate"
 version = "0.1.0"
 edition = "2021"
 description = "A small, dependency-free file obfuscator: keystream-XOR a file with a key, and reverse it exactly."
-license = "MIT"
+license = "GPL-3.0-only"
 
 [[bin]]
 name = "rustucate"
