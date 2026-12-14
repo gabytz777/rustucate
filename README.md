@@ -3,7 +3,6 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Made with Rust](https://img.shields.io/badge/Made%20with-Rust-orange?logo=rust)](https://www.rust-lang.org/)
 ![Status: unmaintained](https://img.shields.io/badge/status-unmaintained-red)
-![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-lightgrey)
 
 > [!WARNING]
 > **This was a test project and may not be maintained at all.** It is provided
