@@ -1,5 +1,16 @@
 # rustucate
 
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Made with Rust](https://img.shields.io/badge/Made%20with-Rust-orange?logo=rust)](https://www.rust-lang.org/)
+![Status: unmaintained](https://img.shields.io/badge/status-unmaintained-red)
+![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-lightgrey)
+
+> [!WARNING]
+> **This was a test project and may not be maintained at all.** It is provided
+> as-is, with no promise of fixes, updates, or support. Don't rely on it for
+> anything important — and see the [Security](#security) note below: this is
+> obfuscation, not real encryption.
+
 A small, **dependency-free** file obfuscator written in Rust. It transforms a
 file's bytes with a keystream derived from a key, and reverses the transform
 exactly when given the same key.
