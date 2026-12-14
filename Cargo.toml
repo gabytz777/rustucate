@@ -1,0 +1,18 @@
+[package]
+name = "rustucate"
+version = "0.1.0"
+edition = "2021"
+description = "A small, dependency-free file obfuscator: keystream-XOR a file with a key, and reverse it exactly."
+license = "MIT"
+
+[[bin]]
+name = "rustucate"
+path = "src/main.rs"
+
+[lib]
+name = "rustucate"
+path = "src/lib.rs"
+
+[profile.release]
+lto = true
+strip = true
